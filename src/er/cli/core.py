@@ -122,7 +122,9 @@ def replace(check: bool = True) -> None:
     config.generate_config_files()
 
     fs.merge_dir("assets/raw_text", "workspace/generated/raw_text", overwrite=True)
-    fs.merge_dir("assets/translated_text", "workspace/generated/translated_text", overwrite=True)
+    fs.merge_dir(
+        "assets/translated_text", "workspace/generated/translated_text", overwrite=True
+    )
 
     text_hook.TextHookBuilder(os.environ["TEXT_HOOK_PROJECT_PATH"]).build(
         FEATURES, panic="immediate-abort", output_name="TRICOLORE_CHS.DLL"
